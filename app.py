@@ -15,7 +15,7 @@ st.set_page_config(page_title="Path Finder Visualizer", layout="wide")
 @st.cache_resource
 def init_firebase():
     if not firebase_admin._apps:
-        cred = credentials.Certificate("key.json")
+        cred = credentials.Certificate(json.loads(st.secrets["firebase"]["json"]))
         firebase_admin.initialize_app(cred)
     return firestore.client()
 
