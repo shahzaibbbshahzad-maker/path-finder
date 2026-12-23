@@ -6,7 +6,8 @@ import time
 import firebase_admin
 from firebase_admin import credentials, firestore
 import osmnx as ox
-ox.settings.overpass_url = "https://overpass.kumi.systems/api"
+ox.settings.overpass_url = "https://overpass.private.coffee/api"
+ox.settings.requests_timeout = 180
 import streamlit as st
 import streamlit.components.v1 as components
 
