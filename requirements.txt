@@ -3,3 +3,5 @@ osmnx
 firebase-admin
 networkx
 shapely
+scikit-learn
+numpy
