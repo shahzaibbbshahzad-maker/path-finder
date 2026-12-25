@@ -6,7 +6,6 @@ import time
 import firebase_admin
 from firebase_admin import credentials, firestore
 import osmnx as ox
-ox.settings.overpass_url = "https://overpass.private.coffee/api"
 ox.settings.requests_timeout = 180
 import streamlit as st
 import streamlit.components.v1 as components
@@ -168,15 +167,15 @@ HTML = """
 <button id="go">Replay Race</button></div>
 <div class="grid">
  <div class="card"><div class="hd" style="color:#38bdf8">Dijkstra</div>
-  <div class="stats"><​span>Nodes: <b id="n0">0</b><​/span><​span>Distance: <b id="d0">-</b><​/span><​span>Compute: <b id="t0">-</b><​/span></div>
+  <div class="stats"><span>Nodes: <b id="n0">0</b></span><span>Distance: <b id="d0">-</b></span><span>Compute: <b id="t0">-</b></span></div>
   <div id="m0" class="map"></div></div>
  <div class="card"><div class="hd" style="color:#fb923c">A*</div>
-  <div class="stats"><​span>Nodes: <b id="n1">0</b><​/span><​span>Distance: <b id="d1">-</b><​/span><​span>Compute: <b id="t1">-</b><​/span></div>
+  <div class="stats"><span>Nodes: <b id="n1">0</b></span><span>Distance: <b id="d1">-</b></span><span>Compute: <b id="t1">-</b></span></div>
   <div id="m1" class="map"></div></div>
 </div>
 <div id="win"></div>
 <script>
-const D = _DATA_;
+const D = DATA;
 document.getElementById('sub').textContent = D.sn + '  ->  ' + D.en;
 const RATE = Math.max(...D.algos.map(a => a.nvis)) / 9;
 
@@ -284,7 +283,7 @@ data = st.session_state.get("data")
 if data is None:
     st.info("Left side se Start aur Destination chuniye, phir Start Race dabaiye.")
 else:
-    components.html(HTML.replace("_DATA_", json.dumps(data)), height=760, scrolling=False)
+    components.html(HTML.replace("DATA", json.dumps(data)), height=760, scrolling=False)
 
 st.subheader("Search History (Cloud se)")
 try:
