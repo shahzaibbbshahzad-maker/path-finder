@@ -7,6 +7,7 @@ import firebase_admin
 from firebase_admin import credentials, firestore
 import osmnx as ox
 ox.settings.requests_timeout = 180
+ox.settings.overpass_url = "https://overpass-api.de/api"
 import streamlit as st
 import streamlit.components.v1 as components
 
